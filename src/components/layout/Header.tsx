@@ -8,7 +8,7 @@ export function Header() {
   const location = useLocation();
 
   return (
-    <header className="relative border-b border-border bg-card">
+    <header className="relative border-b border-border bg-card print:hidden">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-3.5 sm:h-16 sm:px-6">
         {/* Left: Standalone Black Wordmark (Brand Guide) + Delivery Location */}
         <div className="flex min-w-0 items-center gap-3 sm:gap-5">

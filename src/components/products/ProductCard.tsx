@@ -54,7 +54,7 @@ export function ProductCard({ product, onSelectForBag }: ProductCardProps) {
             {product.discountPercent}% OFF
           </span>
           {product.badge && (
-            <span className="hidden rounded-md bg-foreground/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white backdrop-blur-xs sm:inline-block">
+            <span className="hidden rounded-md bg-foreground/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-background backdrop-blur-xs sm:inline-block">
               {product.badge}
             </span>
           )}

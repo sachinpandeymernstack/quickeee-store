@@ -167,7 +167,7 @@ export function ProductListing() {
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
-        className="mb-5 overflow-hidden rounded-2xl border border-border bg-foreground text-white shadow-sm"
+        className="mb-5 overflow-hidden rounded-2xl border border-border bg-[#1c1c1c] text-white shadow-sm"
       >
         <div className="relative overflow-hidden">
           <img

@@ -2,7 +2,7 @@ import { ShieldCheck, Truck, Zap } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-border bg-card">
+    <footer className="mt-16 border-t border-border bg-card print:hidden">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div>
           <p className="font-display text-xl font-extrabold italic tracking-tight text-foreground">

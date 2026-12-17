@@ -147,7 +147,7 @@ export function ProductDetails() {
               {product.discountPercent}% OFF
             </span>
             {product.badge && (
-              <span className="rounded-md bg-foreground px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+              <span className="rounded-md bg-foreground px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-background">
                 {product.badge}
               </span>
             )}
@@ -291,7 +291,7 @@ export function ProductDetails() {
               <Button
                 size="lg"
                 onClick={handleBuyNow}
-                className="h-12 bg-foreground text-xs font-bold uppercase tracking-wider text-white hover:bg-foreground/90 sm:text-sm"
+                className="h-12 bg-foreground text-xs font-bold uppercase tracking-wider text-background hover:bg-foreground/90 sm:text-sm"
               >
                 <Zap className="size-4" />
                 Buy Now

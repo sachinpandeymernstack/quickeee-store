@@ -134,7 +134,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
             initial={{ opacity: 0, y: sweepState.direction === "top-to-bottom" ? -16 : 16, scale: 0.92 }}
             animate={{ opacity: [0, 1, 1, 0], y: 0, scale: 1 }}
             transition={{ duration: 0.95, times: [0, 0.25, 0.72, 1], ease: "easeOut" }}
-            className="pointer-events-none fixed left-1/2 top-1/2 z-[101] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-foreground/90 px-5 py-2.5 text-xs font-bold tracking-wide text-white shadow-2xl backdrop-blur-md"
+            className="pointer-events-none fixed left-1/2 top-1/2 z-[101] -translate-x-1/2 -translate-y-1/2 rounded-full border border-border bg-card/95 px-5 py-2.5 text-xs font-bold tracking-wide text-foreground shadow-2xl backdrop-blur-md"
           >
             {sweepState.name}
           </motion.div>

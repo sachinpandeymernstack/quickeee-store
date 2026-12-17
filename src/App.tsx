@@ -5,7 +5,6 @@ import { FloatingCartButton } from "@/components/layout/FloatingCartButton";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
-import { MarqueeTicker } from "@/components/shared/MarqueeTicker";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ProductListing } from "@/screens/ProductListing";
 
@@ -41,7 +40,6 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground pb-16 md:pb-0">
-      <MarqueeTicker />
       <Header />
       <main className="flex-1">
         <AnimatePresence mode="wait">

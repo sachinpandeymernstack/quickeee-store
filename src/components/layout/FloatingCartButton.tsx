@@ -35,13 +35,13 @@ export function FloatingCartButton() {
             transition={{ type: "spring", stiffness: 450, damping: 20 }}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.96 }}
-            className="flex items-center gap-2 rounded-full border border-white/15 bg-foreground/92 p-1 pr-2.5 text-white shadow-xl backdrop-blur-md sm:gap-3 sm:p-1.5 sm:pr-2"
+            className="flex items-center gap-3 rounded-full border border-border bg-card/95 p-1.5 pr-2 text-foreground shadow-2xl backdrop-blur-md"
           >
-            {/* Compact Icon Circle on mobile, slightly larger on sm+ */}
-            <div className="relative flex size-8 items-center justify-center rounded-full bg-primary text-white shadow-sm sm:size-10">
-              <ShoppingBag className="size-3.5 sm:size-4.5" />
+            {/* Icon Circle */}
+            <div className="relative flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
+              <ShoppingBag className="size-4.5" />
               {hasItems && (
-                <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-white text-[9px] font-extrabold text-foreground tabular-nums shadow-xs sm:size-4.5 sm:text-[10px]">
+                <span className="absolute -right-1 -top-1 flex size-4.5 items-center justify-center rounded-full border border-border bg-foreground text-[10px] font-extrabold text-background tabular-nums shadow-xs">
                   {pricing.itemCount}
                 </span>
               )}
@@ -50,21 +50,21 @@ export function FloatingCartButton() {
             {hasItems ? (
               <>
                 <div className="leading-tight">
-                  <p className="hidden text-[10px] font-semibold uppercase tracking-wider text-white/70 tabular-nums sm:block">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground tabular-nums">
                     {pricing.itemCount} {pricing.itemCount === 1 ? "item" : "items"}
                   </p>
-                  <p className="font-display text-xs font-extrabold tabular-nums sm:text-sm">
+                  <p className="font-display text-sm font-extrabold text-foreground tabular-nums">
                     {formatINR(pricing.subtotal)}
                   </p>
                 </div>
 
-                <span className="hidden items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-white transition-transform group-hover:bg-primary/90 sm:inline-flex">
+                <span className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground transition-transform group-hover:bg-primary/90">
                   Bag
                   <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </>
             ) : (
-              <span className="pr-1 text-[11px] font-bold tracking-wide sm:pr-2.5 sm:text-xs">
+              <span className="pr-2.5 text-xs font-bold tracking-wide text-foreground">
                 Bag
               </span>
             )}
