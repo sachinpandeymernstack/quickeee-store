@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --theme-background: #ffffff;
+  --theme-foreground: #2d2d2d;
+  --theme-card: #ffffff;
+  --theme-card-foreground: #2d2d2d;
+  --theme-popover: #ffffff;
+  --theme-popover-foreground: #2d2d2d;
+  --theme-primary: #e23744;
+  --theme-primary-foreground: #ffffff;
+  --theme-secondary: #f4f4f2;
+  --theme-secondary-foreground: #2d2d2d;
+  --theme-muted: #f4f4f2;
+  --theme-muted-foreground: #6b6b6b;
+  --theme-accent: #fdf2f3;
+  --theme-accent-foreground: #e23744;
+  --theme-border: #e6e6e3;
+  --theme-input: #e6e6e3;
+  --theme-ring: #e23744;
+}
+
+@theme inline {
+  /* Brand Guide Typography: Metropolis (Primary) + Open Sans (Secondary) */
+  --font-display: "Metropolis", "Open Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Open Sans", "Metropolis", system-ui, -apple-system, sans-serif;
+
+  /* Dynamic runtime theme variables */
+  --color-background: var(--theme-background);
+  --color-foreground: var(--theme-foreground);
+  --color-card: var(--theme-card);
+  --color-card-foreground: var(--theme-card-foreground);
+  --color-popover: var(--theme-popover);
+  --color-popover-foreground: var(--theme-popover-foreground);
+
+  --color-primary: var(--theme-primary);
+  --color-primary-foreground: var(--theme-primary-foreground);
+
+  --color-secondary: var(--theme-secondary);
+  --color-secondary-foreground: var(--theme-secondary-foreground);
+
+  --color-muted: var(--theme-muted);
+  --color-muted-foreground: var(--theme-muted-foreground);
+  --color-accent: var(--theme-accent);
+  --color-accent-foreground: var(--theme-accent-foreground);
+
+  --color-destructive: #e23744;
+  --color-destructive-foreground: #ffffff;
+  --color-success: #2d2d2d;
+  --color-success-foreground: #ffffff;
+
+  --color-border: var(--theme-border);
+  --color-input: var(--theme-input);
+  --color-ring: var(--theme-ring);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--theme-background);
+    color: var(--theme-foreground);
+    transition:
+      background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  header,
+  footer,
+  nav,
+  section,
+  article,
+  button,
+  input,
+  select {
+    transition:
+      background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
