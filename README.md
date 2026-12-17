@@ -16,6 +16,16 @@
 
 ---
 
+> [!IMPORTANT]
+> ### Test Payment Credentials (Checkout Gateway)
+> Use these test card details on `/checkout` when testing online payments:
+> - **Card Number:** `4100 2800 0000 1007`
+> - **Expiry Date:** Any valid future `MM/YY` (e.g. `12/29`)
+> - **CVV:** Any random 3-digit number (e.g. `123`)
+> - **Cardholder Name & OTP:** Any random name and test OTP (if prompted)
+
+---
+
 ## The Task & Why It Matters
 
 Built for the **Quickeee Software Development Intern Engineering Assignment**, this project designs and implements the **last five screens before "order placed"** for an original online tech store:
@@ -23,7 +33,6 @@ Built for the **Quickeee Software Development Intern Engineering Assignment**, t
 > **Product Listing → Bag → Coupons → Checkout & Payment → Payment Success**
 
 ### Why This Architecture
-Rather than swapping logos on a generic template, every screen is engineered around real-world commerce edge cases:
 - **Math & State Integrity:** Bag items, variant price deltas, `₹999` free-delivery thresholds, capped percentage coupons, and `< ₹5,000` Cash-on-Delivery eligibility stay **100% in sync** across every screen and survive browser refreshes.
 - **360px-to-1440px Craft:** Mobile-first layouts starting at `360px` (horizontal cards, sticky bottom pay bar, compact bottom navigation) scaling cleanly to `1440px` desktop grids and side panels.
 - **Tactile Feedback & Motion:** Purposeful Framer Motion transitions, skeleton loaders, undoable removals, and directional theme sweeps make every interaction feel immediate and considered.
@@ -32,16 +41,16 @@ Rather than swapping logos on a generic template, every screen is engineered aro
 
 ## Live Multi-Theme System
 
-Switch between **6 curated light & dark palettes** anytime using the **Palette** button in the header. Selecting a theme triggers a smooth **`1.05s` directional Framer Motion curtain sweep** (**top-to-bottom** when moving forward, **bottom-to-top** when moving backward) paired with `0.65s–0.75s` CSS variable morphing:
+Switch between **6 curated light & dark palettes** anytime using the **Palette** button in the header. Selecting a theme triggers a smooth **`1.05s` directional Framer Motion curtain sweep** (**top-to-bottom** forward, **bottom-to-top** backward) paired with `0.65s–0.75s` CSS variable morphing:
 
-| Theme | Mode | Primary Accent | Surface |
+| Theme | Mode | Primary Color | Surface & Ink |
 | :--- | :--- | :--- | :--- |
-| **Cranberry Classic** | Light | `#E23744` Cranberry | `#FFFFFF` / `#F4F4F2` |
-| **Midnight Amber** | Dark | `#FC8D32` Tangerine | `#0D0D0D` / `#1A1A1A` |
-| **Cobalt & Slate** | Light | `#1472B8` Cobalt | `#FFFFFF` / `#F4F4F4` |
-| **Sunset Flame** | Light | `#F24E1E` Flame | `#FFFFFF` / `#F7F5F4` |
-| **Emerald Mint** | Light | `#059669` Emerald | `#FFFFFF` / `#F4F5F4` |
-| **Royal Violet** | Light | `#7C3AED` Violet | `#FFFFFF` / `#F5F4F8` |
+| **Cranberry Classic** | Light | ![#E23744](https://img.shields.io/badge/-%23E23744-E23744?style=flat-square) | ![#FFFFFF](https://img.shields.io/badge/-%23FFFFFF-FFFFFF?style=flat-square) ![#2D2D2D](https://img.shields.io/badge/-%232D2D2D-2D2D2D?style=flat-square) |
+| **Midnight Amber** | Dark | ![#FC8D32](https://img.shields.io/badge/-%23FC8D32-FC8D32?style=flat-square) | ![#0D0D0D](https://img.shields.io/badge/-%230D0D0D-0D0D0D?style=flat-square) ![#1A1A1A](https://img.shields.io/badge/-%231A1A1A-1A1A1A?style=flat-square) |
+| **Cobalt & Slate** | Light | ![#1472B8](https://img.shields.io/badge/-%231472B8-1472B8?style=flat-square) | ![#FF9F00](https://img.shields.io/badge/-%23FF9F00-FF9F00?style=flat-square) ![#222E3D](https://img.shields.io/badge/-%23222E3D-222E3D?style=flat-square) |
+| **Sunset Flame** | Light | ![#F24E1E](https://img.shields.io/badge/-%23F24E1E-F24E1E?style=flat-square) | ![#FF8C2E](https://img.shields.io/badge/-%23FF8C2E-FF8C2E?style=flat-square) ![#232B38](https://img.shields.io/badge/-%23232B38-232B38?style=flat-square) |
+| **Emerald Mint** | Light | ![#059669](https://img.shields.io/badge/-%23059669-059669?style=flat-square) | ![#ECFDF5](https://img.shields.io/badge/-%23ECFDF5-ECFDF5?style=flat-square) ![#18181B](https://img.shields.io/badge/-%2318181B-18181B?style=flat-square) |
+| **Royal Violet** | Light | ![#7C3AED](https://img.shields.io/badge/-%237C3AED-7C3AED?style=flat-square) | ![#F5F3FF](https://img.shields.io/badge/-%23F5F3FF-F5F3FF?style=flat-square) ![#1E1B4B](https://img.shields.io/badge/-%231E1B4B-1E1B4B?style=flat-square) |
 
 ---
 
@@ -55,20 +64,7 @@ Switch between **6 curated light & dark palettes** anytime using the **Palette**
 | **02 · Bag** | `/bag` | Inline variant switcher, shared `QuantityStepper`, `₹999` free-delivery progress bar, itemized `PriceBreakdownCard`, coupon removal, and undo-on-remove toast. |
 | **03 · Coupons** | `/coupons` | **Available** vs **Unavailable** split with exact unlock reasons (e.g. `"Add ₹240 more to unlock"`), `"Best offer"` badge, flat & capped `%` rules, manual validation, copy code, and animated expandable terms. |
 | **04 · Checkout & Payment** | `/checkout` | Saved & add-new addresses, always-visible Order Summary (sticky mobile bar / desktop side panel), **Express Pay**, **UPI**, **Card** (4-digit grouping + Visa/Mastercard/RuPay detection), **Net Banking**, **COD (`< ₹5,000`)**, double-tap lock, and inline **Retry Payment**. |
-| **05 · Payment Success** | `/success` | Spring confirmation animation, Order ID & Transaction ID, itemized summary, **Download Receipt (`.txt`)**, **Share Receipt**, and `"Continue shopping"` bag reset. |
-
----
-
-## Test Payment Credentials
-
-When testing the online payment gateway on `/checkout`:
-
-| Field | Value |
-| :--- | :--- |
-| **Card Number** | `4100 2800 0000 1007` (Razorpay Test Card) |
-| **Expiry Date** | Any valid future `MM/YY` (e.g. `12/29`) |
-| **CVV** | Any random 3-digit number (e.g. `123`) |
-| **Cardholder / OTP** | Any random name and test OTP (if prompted) |
+| **05 · Payment Success** | `/success` | Spring confirmation animation, Order ID & Transaction ID, itemized summary, **Print Receipt**, **Download Receipt (`.txt`)**, **Share Receipt**, and `"Continue shopping"` bag reset. |
 
 ---
 

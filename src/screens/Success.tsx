@@ -6,6 +6,7 @@ import {
   Check,
   Download,
   Package,
+  Printer,
   Receipt,
   Share2,
 } from "lucide-react";
@@ -200,15 +201,19 @@ export function Success() {
           <Separator />
 
           {/* Actions */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between print:hidden">
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" onClick={handleDownloadReceipt}>
-                <Download className="size-4" />
-                Download Receipt
+              <Button variant="outline" size="sm" onClick={() => window.print()}>
+                <Printer className="size-4" />
+                Print Receipt
               </Button>
-              <Button variant="outline" onClick={handleShareReceipt}>
+              <Button variant="outline" size="sm" onClick={handleDownloadReceipt}>
+                <Download className="size-4" />
+                Download
+              </Button>
+              <Button variant="outline" size="sm" onClick={handleShareReceipt}>
                 <Share2 className="size-4" />
-                Share Receipt
+                Share
               </Button>
             </div>
 

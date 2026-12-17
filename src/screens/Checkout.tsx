@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
   ArrowLeft,
@@ -62,10 +62,11 @@ export function Checkout() {
   } = useStore();
 
   const paymentMutation = useProcessPaymentMutation();
+  const isOrderCompletedRef = useRef(false);
 
-  // Redirect to bag if empty
+  // Redirect to bag only if arrived at checkout with an empty bag (not after completing an order)
   useEffect(() => {
-    if (bagItems.length === 0) {
+    if (bagItems.length === 0 && !isOrderCompletedRef.current) {
       navigate("/bag", { replace: true });
     }
   }, [bagItems.length, navigate]);
@@ -172,6 +173,7 @@ export function Checkout() {
         },
         {
           onSuccess: (receipt) => {
+            isOrderCompletedRef.current = true;
             completeOrder(receipt);
             navigate("/success", { replace: true });
           },
@@ -211,6 +213,7 @@ export function Checkout() {
         },
         {
           onSuccess: (receipt) => {
+            isOrderCompletedRef.current = true;
             completeOrder(receipt);
             navigate("/success", { replace: true });
           },
