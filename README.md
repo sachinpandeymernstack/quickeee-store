@@ -59,6 +59,19 @@ Switch between **6 curated light & dark palettes** anytime using the **Palette**
 
 ---
 
+## Test Payment Credentials
+
+When testing the online payment gateway on `/checkout`:
+
+| Field | Value |
+| :--- | :--- |
+| **Card Number** | `4100 2800 0000 1007` (Razorpay Test Card) |
+| **Expiry Date** | Any valid future `MM/YY` (e.g. `12/29`) |
+| **CVV** | Any random 3-digit number (e.g. `123`) |
+| **Cardholder / OTP** | Any random name and test OTP (if prompted) |
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
